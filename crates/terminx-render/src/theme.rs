@@ -70,11 +70,11 @@ impl Theme {
                 };
                 [level(i / 36), level((i % 36) / 6), level(i % 6)]
             }
+            // idx is u8, so 232..=255 completes the range.
             232..=255 => {
                 let v = (8 + (idx as usize - 232) * 10) as f32 / 255.0;
                 [v, v, v]
             }
-            _ => self.foreground,
         }
     }
 }

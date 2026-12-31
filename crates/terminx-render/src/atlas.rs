@@ -18,8 +18,6 @@ pub struct Glyph {
     /// Pixel offset from the baseline to the bitmap's bottom edge
     /// (negative when the glyph dips below the baseline).
     pub ymin: f32,
-    /// Horizontal advance in pixels.
-    pub advance: f32,
 }
 
 pub struct Atlas {
@@ -89,7 +87,6 @@ impl Atlas {
                 h: 0.0,
                 xmin: 0.0,
                 ymin: 0.0,
-                advance: metrics.advance_width,
             };
             self.glyphs.insert(ch, glyph);
             return Some(glyph);
@@ -119,7 +116,6 @@ impl Atlas {
             h: metrics.height as f32,
             xmin: metrics.xmin as f32,
             ymin: metrics.ymin as f32,
-            advance: metrics.advance_width,
         };
 
         // Upload just this glyph's rect (R8 → block size 1, no 256 alignment

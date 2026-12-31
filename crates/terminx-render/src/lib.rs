@@ -280,7 +280,7 @@ impl Renderer {
                 module: &shader,
                 entry_point: Some("vs_bg"),
                 compilation_options: Default::default(),
-                buffers: &[wgpu::VertexBufferLayout {
+                buffers: &[Some(wgpu::VertexBufferLayout {
                     array_stride: std::mem::size_of::<BgInst>() as u64,
                     step_mode: wgpu::VertexStepMode::Instance,
                     attributes: &[
@@ -300,7 +300,7 @@ impl Renderer {
                             shader_location: 2,
                         },
                     ],
-                }],
+                })],
             },
             primitive: wgpu::PrimitiveState {
                 topology: wgpu::PrimitiveTopology::TriangleStrip,
@@ -325,7 +325,7 @@ impl Renderer {
                 module: &shader,
                 entry_point: Some("vs_glyph"),
                 compilation_options: Default::default(),
-                buffers: &[wgpu::VertexBufferLayout {
+                buffers: &[Some(wgpu::VertexBufferLayout {
                     array_stride: std::mem::size_of::<GlyphInst>() as u64,
                     step_mode: wgpu::VertexStepMode::Instance,
                     attributes: &[
@@ -350,7 +350,7 @@ impl Renderer {
                             shader_location: 3,
                         },
                     ],
-                }],
+                })],
             },
             primitive: wgpu::PrimitiveState {
                 topology: wgpu::PrimitiveTopology::TriangleStrip,
@@ -418,13 +418,13 @@ impl Renderer {
         let bg_buf = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("bg-instances"),
             size: (bg_cap * std::mem::size_of::<BgInst>()) as u64,
-            usage: wgpu::BufferUsages::INSTANCE | wgpu::BufferUsages::COPY_DST,
+            usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
             mapped_at_creation: false,
         });
         let glyph_buf = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("glyph-instances"),
             size: (glyph_cap * std::mem::size_of::<GlyphInst>()) as u64,
-            usage: wgpu::BufferUsages::INSTANCE | wgpu::BufferUsages::COPY_DST,
+            usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
             mapped_at_creation: false,
         });
 
@@ -602,7 +602,8 @@ impl Renderer {
             let shape = match cursor.shape {
                 CursorShape::Block => Some(([x0, y0], [cw, chh])),
                 CursorShape::Underline => Some(([x0, y0 + chh - 2.0], [cw, 2.0])),
-                CursorShape::Bar => Some(([x0, y0], [2.0, chh])),
+                CursorShape::Beam => Some(([x0, y0], [2.0, chh])),
+                CursorShape::HollowBlock => Some(([x0, y0], [cw, chh])),
                 CursorShape::Hidden => None,
             };
             if let Some((pos, size)) = shape {
@@ -625,7 +626,7 @@ impl Renderer {
             self.bg_buf = self.device.create_buffer(&wgpu::BufferDescriptor {
                 label: Some("bg-instances"),
                 size: (new_cap * std::mem::size_of::<BgInst>()) as u64,
-                usage: wgpu::BufferUsages::INSTANCE | wgpu::BufferUsages::COPY_DST,
+                usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
                 mapped_at_creation: false,
             });
             self.bg_cap = new_cap;
@@ -642,7 +643,7 @@ impl Renderer {
             self.glyph_buf = self.device.create_buffer(&wgpu::BufferDescriptor {
                 label: Some("glyph-instances"),
                 size: (new_cap * std::mem::size_of::<GlyphInst>()) as u64,
-                usage: wgpu::BufferUsages::INSTANCE | wgpu::BufferUsages::COPY_DST,
+                usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
                 mapped_at_creation: false,
             });
             self.glyph_cap = new_cap;
@@ -697,6 +698,7 @@ impl Renderer {
                 depth_stencil_attachment: None,
                 timestamp_writes: None,
                 occlusion_query_set: None,
+                multiview_mask: None,
             });
 
             pass.set_bind_group(0, &self.uniform_bg, &[]);
@@ -713,7 +715,7 @@ impl Renderer {
             }
         }
         self.queue.submit(Some(encoder.finish()));
-        frame.present();
+        self.queue.present(frame);
         Ok(())
     }
 }
