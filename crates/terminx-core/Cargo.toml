@@ -1,0 +1,14 @@
+[package]
+name = "terminx-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+alacritty_terminal = { workspace = true }
+terminx-config = { path = "../terminx-config" }
+log = { workspace = true }
+thiserror = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+# ConPTY is provided by alacritty_terminal's tty module on Windows.

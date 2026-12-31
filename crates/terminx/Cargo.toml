@@ -1,0 +1,21 @@
+[package]
+name = "terminx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "terminx"
+path = "src/main.rs"
+
+[dependencies]
+terminx-core = { path = "../terminx-core" }
+terminx-config = { path = "../terminx-config" }
+terminx-render = { path = "../terminx-render" }
+terminx-script = { path = "../terminx-script" }
+alacritty_terminal = { workspace = true }
+winit = { workspace = true }
+wgpu = { workspace = true }
+anyhow = { workspace = true }
+log = { workspace = true }
+env_logger = { workspace = true }
