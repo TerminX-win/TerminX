@@ -1,0 +1,5 @@
+/target
+.codegraph/
+.omo/
+*.aider.*
+.aider.input.history
