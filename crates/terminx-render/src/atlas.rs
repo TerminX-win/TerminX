@@ -124,7 +124,7 @@ impl Atlas {
             wgpu::TexelCopyTextureInfo {
                 texture: &self.texture,
                 mip_level: 0,
-                origin: wgpu::Origin3d { x, y, z: 0 },
+                origin: wgpu::Origin3d { x: x + PAD, y: y + PAD, z: 0 },
                 aspect: wgpu::TextureAspect::All,
             },
             &bitmap,

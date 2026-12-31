@@ -69,7 +69,7 @@ impl Default for FontSection {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Default, Clone, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ShellSection {
     /// Program to launch; `None` uses the platform default login shell.
@@ -79,11 +79,6 @@ pub struct ShellSection {
     pub working_directory: Option<String>,
 }
 
-impl Default for ShellSection {
-    fn default() -> Self {
-        Self { program: None, args: Vec::new(), working_directory: None }
-    }
-}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default)]

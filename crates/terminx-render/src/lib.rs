@@ -127,7 +127,10 @@ fn vs_glyph(
     var out: VsOut;
     out.pos = vec4<f32>(ndc(pos + c * size), 0.0, 1.0);
     out.color = color;
-    out.uv = uv_rect.xy + c * uv_rect.zw;
+    // `uv_rect` is (u0, v0, u1, v1); the far corner must be turned into a
+    // size before it can be scaled by the corner vector.
+    let uv_size = uv_rect.zw - uv_rect.xy;
+    out.uv = uv_rect.xy + c * uv_size;
     return out;
 }
 
@@ -472,6 +475,11 @@ impl Renderer {
             0,
             bytemuck::cast_slice(&[width as f32, height as f32, 0.0f32, 0.0]),
         );
+    }
+
+    /// Force a swapchain reconfigure (after `Lost`/`Outdated`).
+    pub fn reconfigure(&mut self) {
+        self.surface.configure(&self.device, &self.config);
     }
 
     /// Draw one frame of the terminal grid.

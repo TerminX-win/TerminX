@@ -122,3 +122,49 @@ mod tests {
         assert!((t.background[2] - 0x30 as f32 / 255.0).abs() < 1e-6);
     }
 }
+
+#[cfg(test)]
+mod resolve_tests {
+    use super::*;
+    use alacritty_terminal::term::color::Colors;
+    use alacritty_terminal::vte::ansi::{Color, NamedColor};
+
+    fn default_theme() -> Theme {
+        Theme::from_section(&ThemeSection::default())
+    }
+
+    #[test]
+    fn named_colors_resolve_to_palette() {
+        let theme = default_theme();
+        let colors = Colors::default();
+
+        let red = resolve(&colors, &theme, Color::Named(NamedColor::Red));
+        assert!(red[0] > 0.9 && red[1] < 0.5, "red resolved to {red:?}");
+
+        let blue = resolve(&colors, &theme, Color::Named(NamedColor::Blue));
+        assert!(blue[2] > 0.5, "blue resolved to {blue:?}");
+
+        let green = resolve(&colors, &theme, Color::Named(NamedColor::Green));
+        assert!(green[1] > 0.5, "green resolved to {green:?}");
+    }
+
+    #[test]
+    fn indexed_colors_resolve_to_palette() {
+        let theme = default_theme();
+        let colors = Colors::default();
+
+        let idx_red = resolve(&colors, &theme, Color::Indexed(1));
+        assert!(idx_red[0] > 0.9, "indexed 1 resolved to {idx_red:?}");
+
+        // Color cube entry 196 = pure red.
+        let cube_red = resolve(&colors, &theme, Color::Indexed(196));
+        assert!(cube_red[0] > 0.9 && cube_red[1] < 0.1, "196 -> {cube_red:?}");
+    }
+
+    #[test]
+    fn palette_is_populated_from_defaults() {
+        let theme = default_theme();
+        assert_ne!(theme.palette[1], [0.0, 0.0, 0.0], "red slot is black");
+        assert_ne!(theme.palette[4], [0.0, 0.0, 0.0], "blue slot is black");
+    }
+}

@@ -16,6 +16,7 @@ terminx-script = { path = "../terminx-script" }
 alacritty_terminal = { workspace = true }
 winit = { workspace = true }
 wgpu = { workspace = true }
+rhai = { workspace = true }
 anyhow = { workspace = true }
 log = { workspace = true }
 env_logger = { workspace = true }

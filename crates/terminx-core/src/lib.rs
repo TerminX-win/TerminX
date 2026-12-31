@@ -44,11 +44,21 @@ pub trait EventSink: Send + Sync + 'static {
     fn send(&self, event: CoreEvent);
 }
 
-/// Listener plugged into `Term` and `EventLoop`.
+/// Listener plugged into `Term` and `EventLoop`; forwards emulation events
+/// out to the UI thread through an [`EventSink`].
 #[derive(Clone)]
-struct SinkListener {
+pub struct SinkListener {
     sink: Arc<dyn EventSink>,
 }
+
+impl SinkListener {
+    pub fn new(sink: Arc<dyn EventSink>) -> Self {
+        Self { sink }
+    }
+}
+
+/// The shared terminal handle the renderer reads from.
+pub type SharedTerm = Arc<FairMutex<Term<SinkListener>>>;
 
 impl EventListener for SinkListener {
     fn send_event(&self, event: Event) {
@@ -125,7 +135,7 @@ impl Session {
     pub fn spawn(options: SessionOptions, sink: Arc<dyn EventSink>) -> io::Result<Self> {
         tty::setup_env();
 
-        let listener = SinkListener { sink };
+        let listener = SinkListener::new(sink);
         let window_size = WindowSize {
             num_cols: options.grid.cols as u16,
             num_lines: options.grid.rows as u16,
@@ -208,7 +218,7 @@ impl Session {
     }
 
     /// Shared terminal grid, locked only for the duration of a render.
-    pub fn term(&self) -> &Arc<FairMutex<Term<SinkListener>>> {
+    pub fn term(&self) -> &SharedTerm {
         &self.term
     }
 
