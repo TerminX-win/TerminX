@@ -1,0 +1,38 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/terminx",
+    "crates/terminx-core",
+    "crates/terminx-config",
+    "crates/terminx-render",
+    "crates/terminx-script",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/TerminX-win/TerminX"
+
+[workspace.dependencies]
+alacritty_terminal = "0.26"
+winit = "0.30"
+wgpu = "31"
+fontdue = "0.9"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+rhai = { version = "1.28", features = ["sync"] }
+anyhow = "1"
+thiserror = "2"
+log = "0.4"
+env_logger = "0.11"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 1

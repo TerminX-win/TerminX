@@ -1,0 +1,10 @@
+[package]
+name = "terminx-script"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rhai = { workspace = true }
+log = { workspace = true }
+thiserror = { workspace = true }
