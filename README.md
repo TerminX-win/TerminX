@@ -1,5 +1,7 @@
 # TerminX
 
+![TerminX logo](terminx.png)
+
 **The better Windows terminal.** A fast, GPU-accented terminal emulator written in Rust, with
 deep customisation through layered TOML configuration and an embedded Rhai scripting engine.
 
