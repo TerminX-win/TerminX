@@ -258,4 +258,4 @@ Design notes:
 
 ## License
 
-See `LICENSE` on the default branch.
+TerminX is licensed under the **MIT License** — see [`LICENSE`](LICENSE).
