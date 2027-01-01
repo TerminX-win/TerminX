@@ -9,6 +9,47 @@ deep customisation through layered TOML configuration and an embedded Rhai scrip
 
 ---
 
+## Install
+
+### Windows (PowerShell)
+
+```powershell
+git clone -b rust-rewrite https://github.com/TerminX-win/TerminX.git
+cd TerminX
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
+The script installs Rust via rustup if needed, warns if the Visual Studio C++ toolset is
+missing (with a download link), builds the release binary, installs `terminx.exe` to
+`%LOCALAPPDATA%\Programs\TerminX`, adds it to your user PATH, and verifies the result with
+`terminx --version`.
+
+- Flags: `-Prefix DIR` (custom install dir), `-NoPath` (leave PATH alone), `-Uninstall`
+- Requires Windows 10 1809+ (ConPTY); Windows 11 recommended
+- Opens PowerShell by default when no shell is configured
+
+### Linux / macOS (bash)
+
+```bash
+git clone -b rust-rewrite https://github.com/TerminX-win/TerminX.git
+cd TerminX
+./install.sh
+```
+
+Same flow: rustup if needed, system build dependencies through your package manager
+(pacman / apt / dnf / zypper / apk — only when something is actually missing), release
+build, install to `~/.local/bin`, an offer to add it to your PATH, and a
+`terminx --version` self-check.
+
+- Flags: `--prefix DIR`, `--no-deps` (skip package installation), `--no-path`,
+  `--uninstall`
+- macOS: needs the Xcode Command Line Tools; the script detects this and tells you
+  the exact command to run
+
+> Replace `-b rust-rewrite` with nothing once this branch is merged to `main`.
+
+---
+
 ## Features
 
 ### Implemented and verified today
@@ -43,7 +84,9 @@ deep customisation through layered TOML configuration and an embedded Rhai scrip
 
 ---
 
-## Building
+## Build from source (manual)
+
+The installers above do exactly this; run it by hand when developing.
 
 Requires Rust 1.85+ (developed on 1.96).
 
@@ -51,7 +94,7 @@ Requires Rust 1.85+ (developed on 1.96).
 # Debug
 cargo run --release -p terminx
 
-# Tests (20 passing across the workspace)
+# Tests (23 passing across the workspace)
 cargo test --workspace
 
 # Lint
