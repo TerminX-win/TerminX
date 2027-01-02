@@ -5,9 +5,10 @@
 **The better Windows terminal.** A fast, GPU-accented terminal emulator written in Rust, with
 deep customisation through layered TOML configuration and an embedded Rhai scripting engine.
 
-> **Status: active rewrite.** This branch (`rust-rewrite`) contains the new Rust implementation.
+> **Status.** This repository now contains the Rust implementation of TerminX.
 > It runs today on Linux/X11 (development platform); Windows via ConPTY is the primary target
-> and is on the roadmap. The legacy Python prototype lives on `main` under `Terminalapp/`.
+> and is on the roadmap. The legacy Python edition (1.0) is preserved in git history and on the
+> [1.0 release](https://github.com/TerminX-win/TerminX/releases/tag/1.0).
 
 ---
 
@@ -16,7 +17,7 @@ deep customisation through layered TOML configuration and an embedded Rhai scrip
 ### Windows (PowerShell)
 
 ```powershell
-git clone -b rust-rewrite https://github.com/TerminX-win/TerminX.git
+git clone https://github.com/TerminX-win/TerminX.git
 cd TerminX
 powershell -ExecutionPolicy Bypass -File install.ps1
 ```
@@ -33,7 +34,7 @@ missing (with a download link), builds the release binary, installs `terminx.exe
 ### Linux / macOS (bash)
 
 ```bash
-git clone -b rust-rewrite https://github.com/TerminX-win/TerminX.git
+git clone https://github.com/TerminX-win/TerminX.git
 cd TerminX
 ./install.sh
 ```
@@ -47,8 +48,6 @@ build, install to `~/.local/bin`, an offer to add it to your PATH, and a
   `--uninstall`
 - macOS: needs the Xcode Command Line Tools; the script detects this and tells you
   the exact command to run
-
-> Replace `-b rust-rewrite` with nothing once this branch is merged to `main`.
 
 ---
 
